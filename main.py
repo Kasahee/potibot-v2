@@ -93,4 +93,5 @@ intents.message_content = True
 
 bot = CustomBot(intents=intents)
 
+keep_alive()
 bot.run(DISCORD_BOT_TOKEN)
