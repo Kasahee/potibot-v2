@@ -6,7 +6,8 @@ import re
 import asyncio
 import os
 
-ADMIN_ROLE_ID = int(os.environ.get("ADMIN_ROLE_ID"))
+admin_role_env = os.environ.get("ADMIN_ROLE_ID")
+ADMIN_ROLE_ID = int(admin_role_env) if admin_role_env else 0
 
 def is_admin_role(interaction: discord.Interaction) -> bool:
     if interaction.guild is None:

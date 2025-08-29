@@ -24,7 +24,8 @@ class CustomBot(commands.Bot):
         self.ally_id = os.environ.get("ALLY_ID")
         self.ally_role_id = os.environ.get("ID_DEL_ROL_ALIADO")
         self.admin_role_id = os.environ.get("ADMIN_ROLE_ID")
-        self.node_roles_id = [int(role_id) for role_id in os.environ.get("NODO_ROLES_ID").split(',')]
+        nodo_roles_env = os.environ.get("NODO_ROLES_ID")
+        self.node_roles_id = [int(role_id) for role_id in nodo_roles_env.split(',')] if nodo_roles_env else []
 
     def load_nodes(self):
         try:
@@ -72,7 +73,11 @@ class CustomBot(commands.Bot):
     @app_commands.command(name="sync", description="Sincroniza los comandos del bot manualmente.")
     async def sync(self, interaction: discord.Interaction):
         # Asegúrate de que solo los administradores puedan usar este comando
-        admin_role_id = int(os.environ.get("ADMIN_ROLE_ID"))
+        admin_role_env = os.environ.get("ADMIN_ROLE_ID")
+        if not admin_role_env:
+            await interaction.response.send_message("❌ Error de configuración: ADMIN_ROLE_ID no está configurado.", ephemeral=True)
+            return
+        admin_role_id = int(admin_role_env)
         if admin_role_id not in [role.id for role in interaction.user.roles]:
             await interaction.response.send_message("❌ No tienes permisos para usar este comando.", ephemeral=True)
             return
