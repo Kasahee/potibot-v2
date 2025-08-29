@@ -2,6 +2,7 @@ import discord
 import os
 import json
 import asyncio
+from webserver import keep_alive
 from discord.ext import commands, tasks # <-- `tasks` debe estar aquí
 from discord import app_commands
 from dotenv import load_dotenv

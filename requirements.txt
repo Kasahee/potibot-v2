@@ -18,3 +18,4 @@ aiohttp
 discord.py
 python-dotenv
 requests
+flask
